@@ -8,7 +8,7 @@ The project compares digitised Estonian striped folk-skirt textiles with histori
 
 - **Original workflow (available in this repository):** [Triibuanalyys.ipynb](Triibuanalyys.ipynb) and [triibuanalyys.py](triibuanalyys.py), with colour analysis, stripe measurements, ResNet50 image embeddings and visual searches.
 - **Later Estonia–England v2 workflow:** additionally tests **local stripe-profile matching** (*triibuprofiil*) that searches for a matching stripe segment even when two images have different crop positions, scales or reversed stripe directions. The original and revised methods are compared side by side.
-- The latest v2 notebook and its complete output tables **have not yet been added to this branch**. The method is described in [METHODS_V2.md](METHODS_V2.md) and the requirements for depositing the files are listed in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Do not mistake the original notebook for v2.
+- The **cleaned v2 notebook** is available at [notebooks/eesti_inglise_vordlus_v2.ipynb](notebooks/eesti_inglise_vordlus_v2.ipynb), and derived tables are deposited in [results/](results/). The original workflow remains available separately.
 
 The v2 comparison used **690 Estonian image samples** and **3,246 English image samples**. These are counts of the working image samples, not necessarily distinct objects. The v2 results file contains **6,900 ranked rows**: five English matches for each Estonian sample with each of two methods (690 × 5 × 2). A separate ten-row summary presents ten high-scoring Estonia–England pairs with non-repeated images. These are computational candidates, not historically verified links.
 
@@ -44,6 +44,9 @@ For the known v2 procedure and its limitations, see [METHODS_V2.md](METHODS_V2.m
 | `Triibuanalyys.ipynb` | Earlier full analysis and exploratory workflow |
 | `triibuanalyys.py` | Earlier Python implementation |
 | `requirements.txt` | Python dependency list for earlier workflow |
+| `notebooks/eesti_inglise_vordlus_v2.ipynb` | Later v2 notebook, with stored execution outputs removed |
+| `results/results_estonia_england_v2.csv` | 6,900 ranked top-5 comparisons, with personal Drive paths removed |
+| `results/global_top10_estonia_england_v2.csv` | Ten non-repeated high-scoring Estonia–England pairs |
 | `METHODS_V2.md` | Documented comparison between original and revised v2 methods |
 | `DATA_ACCESS.md` | Image access and reuse-rights notes |
 | `REPRODUCIBILITY.md` | Execution prerequisites, missing files and limits |
