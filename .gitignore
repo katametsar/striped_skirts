@@ -1,0 +1,20 @@
+# Local image collections and large derived files
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.parquet
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+data/
+Kangad/
+images/
+source_images/
+local_outputs/
