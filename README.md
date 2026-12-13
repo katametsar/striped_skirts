@@ -1,105 +1,62 @@
-# Computational Analysis of Estonian Striped Skirt Patterns
+# Computational analysis of Estonian striped skirt patterns
 
-## Overview
+Research workflow developed at the **Estonian National Museum (ERM)** by **Kata Maria Metsar** (computational analysis) in collaboration with **Tiina Kull** (historical-textile research and interpretation).
 
-This repository contains a computational workflow for analysing visual similarities between Estonian striped skirt textiles and English Norwich callimanco fabrics.
+The project compares digitised Estonian striped folk-skirt textiles with historical **Norwich callimanco** fabric samples. **A high image-similarity score is not evidence of a shared historical origin.** Historical interpretation requires textile expertise, dating, provenance and other sources.
 
-The workflow combines image preprocessing, colour analysis, stripe structure analysis, deep visual embeddings, and machine learning techniques to investigate historical textile patterns.
+## Status — two generations of analysis
 
-The project forms part of a broader digital humanities research effort exploring potential visual relationships between imported English textiles and Estonian folk costume traditions.
+- **Original workflow (available in this repository):** [Triibuanalyys.ipynb](Triibuanalyys.ipynb) and [triibuanalyys.py](triibuanalyys.py), with colour analysis, stripe measurements, ResNet50 image embeddings and visual searches.
+- **Later Estonia–England v2 workflow:** additionally tests **local stripe-profile matching** (*triibuprofiil*) that searches for a matching stripe segment even when two images have different crop positions, scales or reversed stripe directions. The original and revised methods are compared side by side.
+- The latest v2 notebook and its complete output tables **have not yet been added to this branch**. The method is described in [METHODS_V2.md](METHODS_V2.md) and the requirements for depositing the files are listed in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Do not mistake the original notebook for v2.
 
----
+The v2 comparison used **690 Estonian image samples** and **3,246 English image samples**. These are counts of the working image samples, not necessarily distinct objects. The v2 results file contains **6,900 ranked rows**: five English matches for each Estonian sample with each of two methods (690 × 5 × 2). A separate ten-row summary presents ten high-scoring Estonia–England pairs with non-repeated images. These are computational candidates, not historically verified links.
 
-## Research Questions
+## Research question
 
-* Can computational methods identify visually similar striped textile patterns across collections?
-* Which visual characteristics contribute most strongly to similarity?
-* Can machine learning support traditional textile research and cultural heritage studies?
+Can methods for comparing colours, relative stripe widths, stripe rhythm and deep visual image features support the discovery of potentially relevant similarities between digitised museum textile collections?
 
----
+## Data and access
 
-## Data Sources
+- **Estonian material:** museum records and photographs accessible at [MuIS](https://www.muis.ee). Images were downloaded individually and manually prepared.
+- **English material:** photographs of historical Norwich textile samples in surviving factory dispatch/sample books, identified through textile research. These photographs were also collected individually.
+- Photographs are JPG/PNG. Researchers crop, rotate and standardise them before comparison.
+- **Source photographs are not included in this repository.** Permission to redistribute the English photographs has not been obtained. Publicly viewable images are not automatically licensed for redistribution.
+- Derived feature indices (`.joblib`) may be large and are not deposited here; do not load untrusted serialized Python objects.
 
-The workflow uses image collections from:
+See [DATA_ACCESS.md](DATA_ACCESS.md) for rights, provenance and access limitations.
 
-* Estonian National Museum (ERM)
-* MUIS (Estonian Museums Information System)
-* Historical Norwich callimanco textile collections
-* Museum catalogues and textile research publications
+## Methods at a glance
 
----
+1. Select and manually standardise relevant stripe-image crops.
+2. Extract colour characteristics, stripe widths and stripe profiles.
+3. Extract ResNet50 visual features.
+4. Calculate and rank image similarities; compare weighting and profile-matching methods.
+5. Present best-match candidates to the researcher for review.
+6. Interpret candidates using historical and ethnological sources; **do not infer provenance solely from the ranking**.
 
-## Repository Contents
+For the known v2 procedure and its limitations, see [METHODS_V2.md](METHODS_V2.md).
 
-| File                | Description                           |
-| ------------------- | ------------------------------------- |
-| Triibuanalyys.ipynb | Main Jupyter Notebook workflow        |
-| triibuanalyys.py    | Python implementation of the workflow |
-| requirements.txt    | Python dependencies                   |
-| README.md           | Project documentation                 |
+## Repository contents
 
----
+| File | Purpose |
+| --- | --- |
+| `Triibuanalyys.ipynb` | Earlier full analysis and exploratory workflow |
+| `triibuanalyys.py` | Earlier Python implementation |
+| `requirements.txt` | Python dependency list for earlier workflow |
+| `METHODS_V2.md` | Documented comparison between original and revised v2 methods |
+| `DATA_ACCESS.md` | Image access and reuse-rights notes |
+| `REPRODUCIBILITY.md` | Execution prerequisites, missing files and limits |
+| `.gitignore` | Avoids accidentally adding data, cache and serialized model files |
 
-## Methods
+## Reproducing the work
 
-The workflow includes:
+The repository is **not yet a fully self-contained, independently executable research package**. Some stages depend on manually curated images, Google Drive folders, saved feature indices and model weights. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Do not assume the documented sample counts prove the entire analysis can be run from this repository alone.
 
-1. Image collection and preparation
-2. Textile stripe extraction
-3. Colour palette analysis
-4. Stripe rhythm analysis
-5. Deep visual embeddings using ResNet50
-6. Similarity scoring
-7. Clustering and pattern exploration
-8. Interpretation of results in a cultural-historical context
+## Research documentation
 
----
+[HUMAL — Pattern analysis of striped skirts](https://www.etkad.ee/en/humal/toovood/triibuseelikute-mustrianaluus/).
 
-## Environment
+## Rights and citation
 
-* Python 3
-* Jupyter Notebook
-* Google Colab
-
-Main libraries:
-
-* pandas
-* numpy
-* matplotlib
-* scikit-learn
-* torch
-* torchvision
-* pillow
-* scipy
-* opencv-python
-
----
-
-## Reproducibility Notes
-
-Several workflow stages are fully reproducible, including:
-
-* image preprocessing
-* feature extraction
-* similarity calculations
-* clustering
-
-Some stages involve researcher decisions, such as:
-
-* image selection
-* crop boundaries
-* interpretation of similarity results
-
----
-
-## Author
-
-Kata Maria Metsar, Tiina Kull
-
-Estonian National Museum (ERM)
-
----
-
-## License
-
-CC BY 4.0
+The original README indicated **CC BY 4.0**, but that statement should not be read as a licence for the source images, third-party textile photographs or independently rights-controlled materials. Please review rights for each reused component; see [DATA_ACCESS.md](DATA_ACCESS.md). Source-code licensing should be clarified separately before describing the code as CC BY licensed.
